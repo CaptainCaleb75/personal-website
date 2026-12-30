@@ -1,0 +1,21 @@
+mtllib sample.mtl
+v 1 0 0
+v -1 0 0
+v 0 1.4 0
+v 0 -1.4 0
+v 0 0 1
+v 0 0 -1
+# where each corner of a triangle lands on the image (0 to 1)
+vt 0 0
+vt 1 0
+vt 0.5 1
+usemtl checker
+f 5/1 1/2 3/3
+f 2/1 5/2 3/3
+f 6/1 2/2 3/3
+f 1/1 6/2 3/3
+usemtl orange
+f 1/1 5/2 4/3
+f 5/1 2/2 4/3
+f 2/1 6/2 4/3
+f 6/1 1/2 4/3

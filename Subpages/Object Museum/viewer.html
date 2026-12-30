@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model viewer</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body class="viewer">
+  <div class="overlay">
+    <a href="index.html">Back to all models</a>
+    <h1 id="title">Loading…</h1>
+    <p id="text"></p>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { MTLLoader } from "three/addons/loaders/MTLLoader.js";
+    import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { models } from "./models.js";
+
+    const title = document.getElementById("title");
+    const text = document.getElementById("text");
+    const key = new URLSearchParams(location.search).get("m");
+    const info = Object.hasOwn(models, key) ? models[key] : null;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1b1b1f);
+
+    const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+    camera.position.set(0, 1, 4);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    document.body.append(renderer.domElement);
+
+    // Lights: soft fill from all around, plus one "sun"
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x333344, 2));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.5);
+    sun.position.set(3, 5, 4);
+    scene.add(sun);
+
+    // Click and drag to orbit, scroll or pinch to zoom
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.enablePan = false;
+    controls.minDistance = 2;
+    controls.maxDistance = 10;
+
+    if (!info) {
+      title.textContent = "Model not found";
+      text.textContent = "Pick one from the list of models.";
+    } else {
+      document.title = info.title;
+      loadModel().catch((error) => {
+        console.error(error);
+        title.textContent = "Couldn’t load the model";
+        text.textContent = "Check the file paths in models.js (names are case-sensitive).";
+      });
+    }
+
+    async function loadModel() {
+        const loader = new OBJLoader();
+        if (info.mtl) { // materials must be ready before the .obj is read
+          const materials = await new MTLLoader().loadAsync(info.mtl);
+          materials.preload();
+          loader.setMaterials(materials);
+        }
+        const obj = await loader.loadAsync(info.file);
+
+        const gray = new THREE.MeshStandardMaterial({ color: 0xcccccc, side: THREE.DoubleSide });
+        obj.traverse((child) => {
+          if (!child.isMesh) return;
+          if (!child.geometry.attributes.normal) child.geometry.computeVertexNormals();
+          if (!info.mtl) child.material = gray; // only when there's no .mtl
+        });
+
+        // Center the model and scale its longest side to 2 units
+        const box = new THREE.Box3().setFromObject(obj);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const scale = 2 / Math.max(size.x, size.y, size.z);
+        obj.scale.setScalar(scale);
+        obj.position.copy(center).multiplyScalar(-scale);
+        scene.add(obj);
+
+        title.textContent = info.title;
+        text.textContent = info.text;
+    }
+
+    addEventListener("resize", () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    renderer.setAnimationLoop(() => {
+      controls.update();
+      renderer.render(scene, camera);
+    });
+  </script>
+</body>
+</html>

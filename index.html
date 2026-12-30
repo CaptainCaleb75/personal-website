@@ -72,6 +72,10 @@
     color: var(--red);
     font-size: 1.1rem;
   }
+  .obj-museum {
+    color: var(--red);
+    font-size: 1.1rem;
+  }
 
   .ticker {
     overflow: hidden;
@@ -110,25 +114,53 @@
     align-items: start;
     padding: 2.5rem clamp(1.25rem, 5vw, 4rem) 4rem;
   }
-  .bio      { grid-column: 1; grid-row: 1; }
-  .research { grid-column: 1; grid-row: 2; }
-  .creative-endeavors {grid-column: 1; grid-row: 3;}
-  .social-media { grid-column: 1; grid-row: 4; }
-  .substack-card { grid-column: 2; grid-row: 3; }   /* across from Creative Endeavors */
-  .tweet-card    { grid-column: 2; grid-row: 4; }   /* across from Social Media */
+  .whiteboard { grid-column: 1; grid-row: 1; }
+  .bio      { grid-column: 1; grid-row: 2; }
+  .research { grid-column: 1; grid-row: 3; }
+  .creative-endeavors {grid-column: 1; grid-row: 4;}
+  .social-media { grid-column: 1; grid-row: 5; }
+  .substack-card { grid-column: 2; grid-row: 4; }   /* across from Creative Endeavors */
+  .tweet-card    { grid-column: 2; grid-row: 5; }   /* across from Social Media */
   .bio h2, .research h2, .creative-endeavors h2, .social-media h2 { margin: 0 0 0.75rem; font-size: 1.6rem; }
   .bio p, .research p  { margin: 0; line-height: 1.75; max-width: 60ch; }
   .social-media a, .research a, .creative-endeavors a{
     color: var(--red);
   }
-  .headshot {
+  .profile {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 1 / span 3;
+    min-width: 0;
+    container-type: inline-size;   /* lets the links size themselves to the photo's width */
+  }
+  .headshot {
     width: 100%;
     height: auto;
     display: block;
     border: 2px solid var(--red);
   }
+  .profile-links {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.4em;
+    margin-top: 0.6rem;
+    font-size: 0.85rem;                        /* fallback */
+    font-size: clamp(0.6rem, 4.2cqw, 1rem);    /* scales with the photo's width */
+    white-space: nowrap;
+  }
+  .profile-links a { color: var(--red); }
+  /* ---- Notes box ---- */
+  .whiteboard { min-width: 0; }
+  .board {
+    background: #fff;
+    border: 2px solid var(--red);
+    padding: 1rem 1.25rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .board p { margin: 0; }
+  .board p + p { margin-top: 0.35rem; }
+
   .feed-card {
     display: block;
     color: inherit;
@@ -154,16 +186,17 @@
   .feed-date { display: block; margin-top: 0.6rem; font-size: 0.8rem; color: #555; }
   @media (max-width: 760px) {
     .main { grid-template-columns: 1fr; }
-    .headshot { grid-column: 1; grid-row: 1; }
-    .bio      { grid-column: 1; grid-row: 2; }
-    .research { grid-column: 1; grid-row: 3; }
-    .creative-endeavors {grid-column: 1; grid-row: 4;}
-    .substack-card { grid-column: 1; grid-row: 5; }
-    .social-media { grid-column: 1; grid-row: 6; }
-    .tweet-card   { grid-column: 1; grid-row: 7; }
+    .profile { grid-column: 1; grid-row: 1; }
+    .whiteboard { grid-column: 1; grid-row: 2; }
+    .bio      { grid-column: 1; grid-row: 3; }
+    .research { grid-column: 1; grid-row: 4; }
+    .creative-endeavors {grid-column: 1; grid-row: 5;}
+    .substack-card { grid-column: 1; grid-row: 6; }
+    .social-media { grid-column: 1; grid-row: 7; }
+    .tweet-card   { grid-column: 1; grid-row: 8; }
     /* pull each card closer to its own section so the pairing reads clearly */
     .substack-card, .tweet-card { margin-top: -1.25rem; }
-    .headshot { order: -1; max-width: 280px; margin: 0 auto; }
+    .profile { order: -1; max-width: 280px; margin: 0 auto; }
   }
   .site-footer {
     background: #fff;
@@ -209,6 +242,8 @@
     <div class="site-head">
       <h1>magillcaleb.com</h1>
       <a class="resume-link" href="Source/Magill_Resume_Fall26_Unofficial.pdf" target="_blank">resume >:)</a>
+      <a class="obj-museum" href="Subpages/Object Museum/index.html" target="_blank">Object Museum</a>
+
     </div>
     <div class="ticker" role="marquee" aria-label="Welcome message">
       <div class="ticker-track">
@@ -229,6 +264,22 @@
   </header>
   <main class="page">
     <section class="main">
+      <!-- NOTES BOX: edit the <p> lines below to change the notes. -->
+      <section class="whiteboard" aria-label="Notes">
+        <div class="board">
+          <p>How lovely is life when you learn to love,</p>
+          <p>Don’t lament nor languish at the life you lease.</p>
+          <br>
+          <p>For everyday is a gift, and getting it again is glorious.</p>
+          <br>
+          <p>And how fortunate we are to favor the fruitful and the fertile,</p>
+          <p>For our faith and fortitude furnish the foundations of our fulfillment.</p>
+          <br>
+          <p>And our willingness to withstand is what makes it wonderful.</p>
+          <br>
+          <p style="font-size: 10px;">Caleb Magill, 12/20</p>
+        </div>
+      </section>
       <div class="bio">
         <h2>Bio;</h2>
         <p>Hey, my name is Caleb Magill, and I am a junior CS student at Kent State University! I have a variety of interests, as this website will demonstrate, and it is my hope that said showcasing will help to articulate my character. I’m currently in pursuit of PhD program opportunities as I very much enjoy academia, and I one day hope to be a professor! Currently, most of my creative endeavors involve writing, though I’d like to transition toward other such mediums, notably video games :)</p>
@@ -243,6 +294,7 @@
           <li><a href="https://legionette.com" target="_blank">Essays</a></li>
           <li><a href="https://solostudiodev.com" target="_blank">Solo Studio</a></li>
           <li><a href="Subpages/ytChannel.html" target="_blank">YT Channel</a></li>
+          <li><a href="Subpages/gameVlogs.html" target="_blank">Game Vlogs</a></li>
           <li><a href="https://captaincaleb75.github.io/Calebs-Concept-Notes/" target="_blank">Math Notes Archive</a></li>
           <li><a href="https://medium.com/calebs-contemplations" target="_blank">Blog --------------------------------------------></a></li>
         </ul>
@@ -271,7 +323,18 @@
         <span class="feed-text">Hello, World!</span>
         <span class="feed-date">Oct 11, 2026</span>
       </a>
-      <img class="headshot" src="Source/pfp_festive.png" alt="Caleb Magill">
+      <div class="profile">
+        <img class="headshot" src="Source/pfp_festive.png" alt="Caleb Magill">
+        <!-- DUMMY LINKS: replace the text and href values with your own -->
+        <p>Logs:</p>
+        <nav class="profile-links" aria-label="Quick links">
+          <a href="Subpages/Logs/Game_Dev_Log.ctb_HTML/" target="_blank">Game Dev Log</a>
+          <a href="Subpages/Logs/Faith_Log.ctb_HTML/" target="_blank">Faith Log</a>
+          <a href="Subpages/Logs/Emotions_Log.ctb_HTML/" target="_blank">Emotions Log</a>
+          <a href="Subpages/Logs/Relationship_Log.ctb_HTML/" target="_blank">Relationship Log</a>
+          <a href="Subpages/Logs/Media_Log.ctb_HTML002/" target="_blank">Media Log</a>
+        </nav>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
@@ -286,7 +349,7 @@
       </div>
     </div>
     <div class="footer-timestamp">
-      <span>Last Updated: 12/16/26</span>
+      <span>Last Updated: 12/30/26</span>
     </div>
   </footer>
 </body>
